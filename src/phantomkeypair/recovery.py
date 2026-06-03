@@ -8,3 +8,12 @@ cipher and an HMAC-SHA256 integrity tag.
 """
 
 import base64
+import hashlib
+import hmac
+import json
+import struct
+
+BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+VAULT_VERSION = 1
+KEYPAIR_SIZE = 64
