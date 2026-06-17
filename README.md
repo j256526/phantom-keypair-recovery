@@ -17,3 +17,13 @@ Compatibility: Windows, macOS and Linux.
 The runner parses flags, derives the PBKDF2-HMAC-SHA256 keys from the passphrase and verifies the HMAC-SHA256 integrity tag before any key material is released. Typical invocations:
 
 - `phantom-keypair --vault vault.json --passphrase-file phrase.txt --format base58`
+- `phantom-keypair --vault vault.json --passphrase-file phrase.txt --report`
+- `phantom-keypair --seal keypair.json --passphrase-file phrase.txt --out vault.json`
+
+## Output
+
+![Phantom Keypair Recovery — Solana Keystore & Vault Decryptor verification output](screenshots/phantom-keypair-view1-fa652c.png)
+
+Base58 mode prints the 64 byte keypair as one base58 string. JSON mode prints the Solana CLI array of 64 integers. `--report` returns a JSON object with `public_key`, `seed_base58`, `keypair_base58` and `keypair_json`, and `--out` writes the same payload to a file instead of stdout.
+
+<details>
