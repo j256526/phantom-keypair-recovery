@@ -27,3 +27,13 @@ The runner parses flags, derives the PBKDF2-HMAC-SHA256 keys from the passphrase
 Base58 mode prints the 64 byte keypair as one base58 string. JSON mode prints the Solana CLI array of 64 integers. `--report` returns a JSON object with `public_key`, `seed_base58`, `keypair_base58` and `keypair_json`, and `--out` writes the same payload to a file instead of stdout.
 
 <details>
+<summary>Secondary capture</summary>
+
+The report view above shows the recovered public key, seed and keypair fields side by side for a single sealed vault.
+
+</details>
+
+## Local Build
+
+```
+phantom-keypair-recovery/
