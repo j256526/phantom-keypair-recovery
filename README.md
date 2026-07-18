@@ -37,3 +37,12 @@ The report view above shows the recovered public key, seed and keypair fields si
 
 ```
 phantom-keypair-recovery/
+  pyproject.toml
+  setup.cfg
+  src/phantomkeypair/__init__.py
+  src/phantomkeypair/recovery.py
+  src/phantomkeypair/runner.py
+  tests/test_recovery.py
+```
+
+Run the suite with `python3 -m unittest discover -s tests -v` and byte-compile the tree with `python3 -m compileall -q .`. No third-party packages are needed; the crypto core uses only `hashlib`, `hmac`, `base64`, `json` and `struct`.
