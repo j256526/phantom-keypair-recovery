@@ -17,3 +17,13 @@ from phantomkeypair.recovery import (
     encrypt_vault,
     keypair_to_json,
     parse_keypair_json,
+)
+from phantomkeypair.runner import RecoveryRunner
+
+
+def build_keypair():
+    """Build a deterministic 64 byte keypair without touching any real wallet."""
+    seed = bytes((index * 7 + 3) % 256 for index in range(32))
+    public = bytes((index * 11 + 5) % 256 for index in range(32))
+    return seed + public
+
