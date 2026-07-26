@@ -46,3 +46,13 @@ phantom-keypair-recovery/
 ```
 
 Run the suite with `python3 -m unittest discover -s tests -v` and byte-compile the tree with `python3 -m compileall -q .`. No third-party packages are needed; the crypto core uses only `hashlib`, `hmac`, `base64`, `json` and `struct`.
+
+## Limitations
+
+- The vault format is the documented PBKDF2 + SHA-256 counter mode + HMAC layout of this tool; foreign keystore schemas are rejected with a format error.
+- Passphrase guessing is not a feature: the tool decrypts one vault per invocation with the passphrase you supply, and a wrong passphrase exits with status 2.
+- No network calls, no RPC lookups and no balance queries are performed, so nothing about the recovered account leaves the machine.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
