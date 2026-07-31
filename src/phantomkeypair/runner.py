@@ -25,3 +25,13 @@ class RecoveryRunner:
         parser = argparse.ArgumentParser(
             prog="phantom-keypair",
             description=(
+                "Decrypt a local Phantom-style Solana vault, restore the ed25519 "
+                "keypair and export it as base58 or JSON."
+            ),
+        )
+        parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
+        parser.add_argument("--vault", help="path to the vault JSON file")
+        parser.add_argument("--passphrase", help="vault passphrase (prefer --passphrase-file)")
+        parser.add_argument("--passphrase-file", help="read the passphrase from a text file")
+        parser.add_argument(
+            "--format",
