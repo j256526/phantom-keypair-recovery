@@ -44,3 +44,12 @@ class RecoveryRunner:
         parser.add_argument(
             "--iterations",
             type=int,
+            default=DEFAULT_ITERATIONS,
+            help="PBKDF2 rounds used by the seal command",
+        )
+        parser.add_argument(
+            "--seal",
+            metavar="KEYPAIR_JSON",
+            help="seal a Solana keypair JSON file into a new vault",
+        )
+        return parser
