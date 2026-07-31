@@ -35,3 +35,12 @@ class RecoveryRunner:
         parser.add_argument("--passphrase-file", help="read the passphrase from a text file")
         parser.add_argument(
             "--format",
+            choices=("base58", "json"),
+            default="base58",
+            help="export format for the recovered keypair",
+        )
+        parser.add_argument("--out", help="write the exported keypair to this path")
+        parser.add_argument("--report", action="store_true", help="emit a JSON summary report")
+        parser.add_argument(
+            "--iterations",
+            type=int,
