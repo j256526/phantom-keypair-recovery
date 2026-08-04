@@ -53,3 +53,12 @@ class RecoveryRunner:
             help="seal a Solana keypair JSON file into a new vault",
         )
         return parser
+
+    def _read_passphrase(self, args):
+        if args.passphrase_file:
+            with open(args.passphrase_file, "r", encoding="utf-8") as handle:
+                return handle.read().rstrip("\r\n")
+        if args.passphrase is not None:
+            return args.passphrase
+        raise VaultError("a passphrase is required: use --passphrase or --passphrase-file")
+
