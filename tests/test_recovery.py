@@ -27,3 +27,13 @@ def build_keypair():
     public = bytes((index * 11 + 5) % 256 for index in range(32))
     return seed + public
 
+
+class VaultCryptoTests(unittest.TestCase):
+    def test_round_trip_and_wrong_passphrase(self):
+        keypair = build_keypair()
+        vault = encrypt_vault(keypair, "local-vault-pass", iterations=1000)
+        self.assertEqual(vault["kdf"], "pbkdf2-sha256")
+        self.assertEqual(decrypt_vault(vault, "local-vault-pass"), keypair)
+        with self.assertRaises(WrongPasswordError):
+            decrypt_vault(vault, "other-vault-pass")
+
