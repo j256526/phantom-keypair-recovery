@@ -27,3 +27,12 @@ TAG_SIZE = 32
 
 
 class VaultError(Exception):
+    """Raised when a vault cannot be parsed, decrypted or verified."""
+
+
+class WrongPasswordError(VaultError):
+    """Raised when the supplied passphrase fails the integrity check."""
+
+
+class KeystoreFormatError(VaultError):
+    """Raised when a keystore payload is structurally invalid."""
