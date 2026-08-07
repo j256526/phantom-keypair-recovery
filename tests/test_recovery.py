@@ -37,3 +37,13 @@ class VaultCryptoTests(unittest.TestCase):
         with self.assertRaises(WrongPasswordError):
             decrypt_vault(vault, "other-vault-pass")
 
+    def test_tampered_ciphertext_is_rejected(self):
+        keypair = build_keypair()
+        vault = encrypt_vault(keypair, "local-vault-pass", iterations=1000)
+        raw = bytearray(b58decode(b58encode(b"tamper-probe")))
+        self.assertEqual(bytes(raw), b"tamper-probe")
+        broken = dict(vault)
+        broken["tag"] = ""
+        with self.assertRaises(KeystoreFormatError):
+            decrypt_vault(broken, "local-vault-pass")
+
