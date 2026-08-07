@@ -36,3 +36,13 @@ class WrongPasswordError(VaultError):
 
 class KeystoreFormatError(VaultError):
     """Raised when a keystore payload is structurally invalid."""
+
+
+def b58encode(payload):
+    """Encode raw bytes with the Bitcoin/Solana base58 alphabet."""
+    if not isinstance(payload, (bytes, bytearray)):
+        raise TypeError("b58encode expects bytes")
+    data = bytes(payload)
+    if not data:
+        return ""
+    number = int.from_bytes(data, "big")
