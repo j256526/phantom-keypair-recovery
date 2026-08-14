@@ -47,3 +47,12 @@ class VaultCryptoTests(unittest.TestCase):
         with self.assertRaises(KeystoreFormatError):
             decrypt_vault(broken, "local-vault-pass")
 
+    def test_base58_and_json_exports_match(self):
+        keypair = build_keypair()
+        decryptor = VaultDecryptor(encrypt_vault(keypair, "local-vault-pass", iterations=1000))
+        restored = decryptor.decrypt("local-vault-pass")
+        encoded = decryptor.export(restored, "base58")
+        self.assertEqual(b58decode(encoded), keypair)
+        as_json = decryptor.export(restored, "json")
+        self.assertEqual(parse_keypair_json(as_json), keypair)
+        self.assertEqual(keypair_to_json(keypair), as_json)
