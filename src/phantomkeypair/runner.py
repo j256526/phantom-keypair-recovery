@@ -62,3 +62,12 @@ class RecoveryRunner:
             return args.passphrase
         raise VaultError("a passphrase is required: use --passphrase or --passphrase-file")
 
+    def run(self, argv):
+        args = self.build_parser().parse_args(argv)
+        try:
+            passphrase = self._read_passphrase(args)
+            if args.seal:
+                return self._seal(args, passphrase)
+            if not args.vault:
+                raise VaultError("a vault path is required: use --vault")
+            return self._recover(args, passphrase)
