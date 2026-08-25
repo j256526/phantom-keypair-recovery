@@ -71,3 +71,12 @@ class RecoveryRunner:
             if not args.vault:
                 raise VaultError("a vault path is required: use --vault")
             return self._recover(args, passphrase)
+        except WrongPasswordError as exc:
+            self.stderr.write("error: %s\n" % exc)
+            return 2
+        except (VaultError, OSError) as exc:
+            self.stderr.write("error: %s\n" % exc)
+            return 1
+
+    def _seal(self, args, passphrase):
+        from .recovery import parse_keypair_json
