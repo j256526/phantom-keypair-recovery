@@ -46,3 +46,12 @@ def b58encode(payload):
     if not data:
         return ""
     number = int.from_bytes(data, "big")
+    out = []
+    while number > 0:
+        number, remainder = divmod(number, 58)
+        out.append(BASE58_ALPHABET[remainder])
+    leading = len(data) - len(data.lstrip(b"\x00"))
+    return "1" * leading + "".join(reversed(out))
+
+
+def b58decode(text):
