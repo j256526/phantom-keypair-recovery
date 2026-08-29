@@ -55,3 +55,13 @@ def b58encode(payload):
 
 
 def b58decode(text):
+    """Decode a base58 string back to raw bytes."""
+    if not isinstance(text, str):
+        raise TypeError("b58decode expects str")
+    number = 0
+    for char in text:
+        index = BASE58_ALPHABET.find(char)
+        if index < 0:
+            raise ValueError("invalid base58 character: %r" % (char,))
+        number = number * 58 + index
+    body = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
