@@ -65,3 +65,12 @@ def b58decode(text):
             raise ValueError("invalid base58 character: %r" % (char,))
         number = number * 58 + index
     body = number.to_bytes((number.bit_length() + 7) // 8, "big") if number else b""
+    leading = len(text) - len(text.lstrip("1"))
+    return b"\x00" * leading + body
+
+
+def _b64encode(raw):
+    return base64.b64encode(raw).decode("ascii")
+
+
+def _b64decode(text, field):
