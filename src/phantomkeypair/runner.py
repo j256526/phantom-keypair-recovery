@@ -80,3 +80,13 @@ class RecoveryRunner:
 
     def _seal(self, args, passphrase):
         from .recovery import parse_keypair_json
+
+        with open(args.seal, "r", encoding="utf-8") as handle:
+            keypair = parse_keypair_json(handle.read())
+        vault = encrypt_vault(keypair, passphrase, iterations=args.iterations)
+        target = args.out or args.vault
+        if not target:
+            self.stdout.write(json.dumps(vault, indent=2, sort_keys=True) + "\n")
+            return 0
+        with open(target, "w", encoding="utf-8") as handle:
+            json.dump(vault, handle, indent=2, sort_keys=True)
