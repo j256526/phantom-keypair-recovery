@@ -74,3 +74,13 @@ def _b64encode(raw):
 
 
 def _b64decode(text, field):
+    if not isinstance(text, str):
+        raise KeystoreFormatError("field %s must be a base64 string" % field)
+    try:
+        return base64.b64decode(text.encode("ascii"), validate=True)
+    except (ValueError, UnicodeEncodeError) as exc:
+        raise KeystoreFormatError("field %s is not valid base64" % field) from exc
+
+
+def _keystream(enc_key, nonce, length):
+    """Expand (enc_key, nonce) into `length` bytes of counter mode keystream."""
