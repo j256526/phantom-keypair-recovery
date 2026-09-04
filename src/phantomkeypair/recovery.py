@@ -84,3 +84,12 @@ def _b64decode(text, field):
 
 def _keystream(enc_key, nonce, length):
     """Expand (enc_key, nonce) into `length` bytes of counter mode keystream."""
+    blocks = []
+    counter = 0
+    while sum(len(block) for block in blocks) < length:
+        blocks.append(
+            hashlib.sha256(enc_key + nonce + struct.pack(">Q", counter)).digest()
+        )
+        counter += 1
+    return b"".join(blocks)[:length]
+
