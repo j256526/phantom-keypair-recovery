@@ -93,3 +93,13 @@ def _keystream(enc_key, nonce, length):
         counter += 1
     return b"".join(blocks)[:length]
 
+
+def _xor_stream(data, enc_key, nonce):
+    stream = _keystream(enc_key, nonce, len(data))
+    return bytes(left ^ right for left, right in zip(data, stream))
+
+
+def _derive_keys(passphrase, salt, iterations):
+    """Derive the encryption key and the integrity key from the passphrase."""
+    if not isinstance(passphrase, str):
+        raise TypeError("passphrase must be a string")
