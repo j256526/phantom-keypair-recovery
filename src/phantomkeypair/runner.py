@@ -90,3 +90,12 @@ class RecoveryRunner:
             return 0
         with open(target, "w", encoding="utf-8") as handle:
             json.dump(vault, handle, indent=2, sort_keys=True)
+            handle.write("\n")
+        self.stdout.write("sealed vault written to %s\n" % target)
+        return 0
+
+    def _recover(self, args, passphrase):
+        decryptor = VaultDecryptor.from_file(args.vault)
+        keypair = decryptor.decrypt(passphrase)
+        if args.report:
+            payload = json.dumps(decryptor.report(keypair), indent=2, sort_keys=True) + "\n"
