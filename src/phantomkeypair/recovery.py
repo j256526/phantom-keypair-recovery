@@ -103,3 +103,12 @@ def _derive_keys(passphrase, salt, iterations):
     """Derive the encryption key and the integrity key from the passphrase."""
     if not isinstance(passphrase, str):
         raise TypeError("passphrase must be a string")
+    if iterations < MIN_ITERATIONS or iterations > MAX_ITERATIONS:
+        raise KeystoreFormatError(
+            "kdf iterations must be between %d and %d" % (MIN_ITERATIONS, MAX_ITERATIONS)
+        )
+    material = hashlib.pbkdf2_hmac(
+        "sha256", passphrase.encode("utf-8"), salt, iterations, dklen=64
+    )
+    return material[:32], material[32:]
+
