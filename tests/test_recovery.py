@@ -56,3 +56,13 @@ class VaultCryptoTests(unittest.TestCase):
         as_json = decryptor.export(restored, "json")
         self.assertEqual(parse_keypair_json(as_json), keypair)
         self.assertEqual(keypair_to_json(keypair), as_json)
+        report = decryptor.report(restored)
+        self.assertEqual(report["public_key"], b58encode(keypair[32:]))
+
+
+class RunnerTests(unittest.TestCase):
+    def test_cli_recovers_vault_to_out_file(self):
+        keypair = build_keypair()
+        vault = encrypt_vault(keypair, "local-vault-pass", iterations=1000)
+        with tempfile.TemporaryDirectory() as tmp:
+            vault_path = os.path.join(tmp, "vault.json")
