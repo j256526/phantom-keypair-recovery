@@ -66,3 +66,13 @@ class RunnerTests(unittest.TestCase):
         vault = encrypt_vault(keypair, "local-vault-pass", iterations=1000)
         with tempfile.TemporaryDirectory() as tmp:
             vault_path = os.path.join(tmp, "vault.json")
+            out_path = os.path.join(tmp, "recovered.json")
+            with open(vault_path, "w", encoding="utf-8") as handle:
+                json.dump(vault, handle)
+            stdout = io.StringIO()
+            stderr = io.StringIO()
+            runner = RecoveryRunner(stdout=stdout, stderr=stderr)
+            code = runner.run(
+                [
+                    "--vault",
+                    vault_path,
