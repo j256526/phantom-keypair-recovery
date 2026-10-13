@@ -112,3 +112,13 @@ def _derive_keys(passphrase, salt, iterations):
     )
     return material[:32], material[32:]
 
+
+def _integrity_tag(mac_key, nonce, ciphertext):
+    return hmac.new(mac_key, nonce + ciphertext, hashlib.sha256).digest()
+
+
+def _check_keypair_shape(keypair):
+    if not isinstance(keypair, (bytes, bytearray)):
+        raise KeystoreFormatError("keypair payload must be bytes")
+    if len(keypair) != KEYPAIR_SIZE:
+        raise KeystoreFormatError(
