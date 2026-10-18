@@ -122,3 +122,12 @@ def _check_keypair_shape(keypair):
         raise KeystoreFormatError("keypair payload must be bytes")
     if len(keypair) != KEYPAIR_SIZE:
         raise KeystoreFormatError(
+            "keypair payload must be %d bytes, got %d" % (KEYPAIR_SIZE, len(keypair))
+        )
+    return bytes(keypair)
+
+
+def encrypt_vault(keypair, passphrase, iterations=DEFAULT_ITERATIONS, salt=None, nonce=None):
+    """Seal a 64 byte keypair into a vault dictionary."""
+    payload = _check_keypair_shape(keypair)
+    if salt is None:
