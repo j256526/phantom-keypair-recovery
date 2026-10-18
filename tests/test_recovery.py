@@ -76,3 +76,13 @@ class RunnerTests(unittest.TestCase):
                 [
                     "--vault",
                     vault_path,
+                    "--passphrase",
+                    "local-vault-pass",
+                    "--format",
+                    "json",
+                    "--out",
+                    out_path,
+                ]
+            )
+            self.assertEqual(code, 0)
+            self.assertEqual(stderr.getvalue(), "")
