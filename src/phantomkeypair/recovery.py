@@ -141,3 +141,12 @@ def encrypt_vault(keypair, passphrase, iterations=DEFAULT_ITERATIONS, salt=None,
     enc_key, mac_key = _derive_keys(passphrase, salt, iterations)
     ciphertext = _xor_stream(payload, enc_key, nonce)
     tag = _integrity_tag(mac_key, nonce, ciphertext)
+    return {
+        "version": VAULT_VERSION,
+        "kdf": "pbkdf2-sha256",
+        "iterations": iterations,
+        "salt": _b64encode(salt),
+        "nonce": _b64encode(nonce),
+        "ciphertext": _b64encode(ciphertext),
+        "tag": _b64encode(tag),
+    }
