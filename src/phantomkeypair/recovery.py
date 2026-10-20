@@ -131,3 +131,13 @@ def encrypt_vault(keypair, passphrase, iterations=DEFAULT_ITERATIONS, salt=None,
     """Seal a 64 byte keypair into a vault dictionary."""
     payload = _check_keypair_shape(keypair)
     if salt is None:
+        salt = b"\x00" * SALT_SIZE
+    if nonce is None:
+        nonce = b"\x00" * NONCE_SIZE
+    if len(salt) != SALT_SIZE:
+        raise KeystoreFormatError("salt must be %d bytes" % SALT_SIZE)
+    if len(nonce) != NONCE_SIZE:
+        raise KeystoreFormatError("nonce must be %d bytes" % NONCE_SIZE)
+    enc_key, mac_key = _derive_keys(passphrase, salt, iterations)
+    ciphertext = _xor_stream(payload, enc_key, nonce)
+    tag = _integrity_tag(mac_key, nonce, ciphertext)
