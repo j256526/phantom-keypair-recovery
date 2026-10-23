@@ -86,3 +86,12 @@ class RunnerTests(unittest.TestCase):
             )
             self.assertEqual(code, 0)
             self.assertEqual(stderr.getvalue(), "")
+            with open(out_path, "r", encoding="utf-8") as handle:
+                self.assertEqual(parse_keypair_json(handle.read()), keypair)
+
+    def test_cli_reports_wrong_passphrase_exit_code(self):
+        keypair = build_keypair()
+        vault = encrypt_vault(keypair, "local-vault-pass", iterations=1000)
+        with tempfile.TemporaryDirectory() as tmp:
+            vault_path = os.path.join(tmp, "vault.json")
+            with open(vault_path, "w", encoding="utf-8") as handle:
