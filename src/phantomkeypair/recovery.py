@@ -150,3 +150,13 @@ def encrypt_vault(keypair, passphrase, iterations=DEFAULT_ITERATIONS, salt=None,
         "ciphertext": _b64encode(ciphertext),
         "tag": _b64encode(tag),
     }
+
+
+def decrypt_vault(vault, passphrase):
+    """Open a vault dictionary and return the 64 byte ed25519 keypair."""
+    if not isinstance(vault, dict):
+        raise KeystoreFormatError("vault must be a JSON object")
+    version = vault.get("version", VAULT_VERSION)
+    if version != VAULT_VERSION:
+        raise KeystoreFormatError("unsupported vault version: %r" % (version,))
+    kdf = vault.get("kdf", "pbkdf2-sha256")
