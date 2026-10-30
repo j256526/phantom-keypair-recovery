@@ -160,3 +160,12 @@ def decrypt_vault(vault, passphrase):
     if version != VAULT_VERSION:
         raise KeystoreFormatError("unsupported vault version: %r" % (version,))
     kdf = vault.get("kdf", "pbkdf2-sha256")
+    if kdf != "pbkdf2-sha256":
+        raise KeystoreFormatError("unsupported kdf: %r" % (kdf,))
+    iterations = vault.get("iterations", DEFAULT_ITERATIONS)
+    if not isinstance(iterations, int) or isinstance(iterations, bool):
+        raise KeystoreFormatError("kdf iterations must be an integer")
+    salt = _b64decode(vault.get("salt"), "salt")
+    nonce = _b64decode(vault.get("nonce"), "nonce")
+    ciphertext = _b64decode(vault.get("ciphertext"), "ciphertext")
+    tag = _b64decode(vault.get("tag"), "tag")
