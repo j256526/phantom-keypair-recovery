@@ -95,3 +95,13 @@ class RunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             vault_path = os.path.join(tmp, "vault.json")
             with open(vault_path, "w", encoding="utf-8") as handle:
+                json.dump(vault, handle)
+            stderr = io.StringIO()
+            runner = RecoveryRunner(stdout=io.StringIO(), stderr=stderr)
+            code = runner.run(["--vault", vault_path, "--passphrase", "wrong-pass"])
+            self.assertEqual(code, 2)
+            self.assertIn("integrity tag", stderr.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()
