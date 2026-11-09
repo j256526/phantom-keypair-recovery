@@ -99,3 +99,12 @@ class RecoveryRunner:
         keypair = decryptor.decrypt(passphrase)
         if args.report:
             payload = json.dumps(decryptor.report(keypair), indent=2, sort_keys=True) + "\n"
+        else:
+            payload = decryptor.export(keypair, args.format) + "\n"
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as handle:
+                handle.write(payload)
+            self.stdout.write("recovered keypair written to %s\n" % args.out)
+        else:
+            self.stdout.write(payload)
+        return 0
