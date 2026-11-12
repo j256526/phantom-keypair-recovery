@@ -169,3 +169,13 @@ def decrypt_vault(vault, passphrase):
     nonce = _b64decode(vault.get("nonce"), "nonce")
     ciphertext = _b64decode(vault.get("ciphertext"), "ciphertext")
     tag = _b64decode(vault.get("tag"), "tag")
+    if len(salt) != SALT_SIZE:
+        raise KeystoreFormatError("salt must be %d bytes" % SALT_SIZE)
+    if len(nonce) != NONCE_SIZE:
+        raise KeystoreFormatError("nonce must be %d bytes" % NONCE_SIZE)
+    if len(ciphertext) != KEYPAIR_SIZE:
+        raise KeystoreFormatError(
+            "ciphertext must be %d bytes, got %d" % (KEYPAIR_SIZE, len(ciphertext))
+        )
+    if len(tag) != TAG_SIZE:
+        raise KeystoreFormatError("tag must be %d bytes" % TAG_SIZE)
