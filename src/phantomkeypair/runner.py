@@ -108,3 +108,12 @@ class RecoveryRunner:
         else:
             self.stdout.write(payload)
         return 0
+
+
+def main(argv=None):
+    runner = RecoveryRunner()
+    return runner.run(sys.argv[1:] if argv is None else list(argv))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
