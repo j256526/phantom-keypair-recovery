@@ -179,3 +179,12 @@ def decrypt_vault(vault, passphrase):
         )
     if len(tag) != TAG_SIZE:
         raise KeystoreFormatError("tag must be %d bytes" % TAG_SIZE)
+    enc_key, mac_key = _derive_keys(passphrase, salt, iterations)
+    expected = _integrity_tag(mac_key, nonce, ciphertext)
+    if not hmac.compare_digest(expected, tag):
+        raise WrongPasswordError("passphrase rejected by the vault integrity tag")
+    return _check_keypair_shape(_xor_stream(ciphertext, enc_key, nonce))
+
+
+def keypair_to_json(keypair):
+    """Return the Solana CLI keypair JSON form (a list of 64 byte values)."""
