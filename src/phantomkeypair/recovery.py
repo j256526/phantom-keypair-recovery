@@ -188,3 +188,13 @@ def decrypt_vault(vault, passphrase):
 
 def keypair_to_json(keypair):
     """Return the Solana CLI keypair JSON form (a list of 64 byte values)."""
+    payload = _check_keypair_shape(keypair)
+    return json.dumps(list(payload))
+
+
+def parse_keypair_json(text):
+    """Parse the Solana CLI keypair JSON form back into raw bytes."""
+    try:
+        parsed = json.loads(text)
+    except ValueError as exc:
+        raise KeystoreFormatError("keypair JSON is malformed") from exc
