@@ -198,3 +198,12 @@ def parse_keypair_json(text):
         parsed = json.loads(text)
     except ValueError as exc:
         raise KeystoreFormatError("keypair JSON is malformed") from exc
+    if not isinstance(parsed, list) or not all(
+        isinstance(item, int) and not isinstance(item, bool) and 0 <= item <= 255
+        for item in parsed
+    ):
+        raise KeystoreFormatError("keypair JSON must be a list of byte values")
+    return _check_keypair_shape(bytes(parsed))
+
+
+class VaultDecryptor:
