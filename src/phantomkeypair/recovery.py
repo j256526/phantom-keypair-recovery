@@ -207,3 +207,13 @@ def parse_keypair_json(text):
 
 
 class VaultDecryptor:
+    """Facade that loads a vault file, restores the keypair and renders exports."""
+
+    def __init__(self, vault):
+        if isinstance(vault, str):
+            try:
+                vault = json.loads(vault)
+            except ValueError as exc:
+                raise KeystoreFormatError("vault file is not valid JSON") from exc
+        if not isinstance(vault, dict):
+            raise KeystoreFormatError("vault must be a JSON object")
