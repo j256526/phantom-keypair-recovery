@@ -217,3 +217,12 @@ class VaultDecryptor:
                 raise KeystoreFormatError("vault file is not valid JSON") from exc
         if not isinstance(vault, dict):
             raise KeystoreFormatError("vault must be a JSON object")
+        self.vault = vault
+
+    @classmethod
+    def from_file(cls, path):
+        with open(path, "r", encoding="utf-8") as handle:
+            return cls(handle.read())
+
+    def decrypt(self, passphrase):
+        return decrypt_vault(self.vault, passphrase)
