@@ -226,3 +226,13 @@ class VaultDecryptor:
 
     def decrypt(self, passphrase):
         return decrypt_vault(self.vault, passphrase)
+
+    def describe(self, keypair):
+        payload = _check_keypair_shape(keypair)
+        seed = payload[:SEED_SIZE]
+        public = payload[SEED_SIZE:]
+        return {
+            "seed": seed,
+            "public": public,
+            "seed_base58": b58encode(seed),
+            "public_base58": b58encode(public),
