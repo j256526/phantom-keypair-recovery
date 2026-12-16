@@ -236,3 +236,12 @@ class VaultDecryptor:
             "public": public,
             "seed_base58": b58encode(seed),
             "public_base58": b58encode(public),
+            "keypair_base58": b58encode(payload),
+        }
+
+    def export(self, keypair, fmt="base58"):
+        info = self.describe(keypair)
+        if fmt == "base58":
+            return info["keypair_base58"]
+        if fmt == "json":
+            return keypair_to_json(info["seed"] + info["public"])
