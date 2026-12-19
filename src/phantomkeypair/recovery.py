@@ -245,3 +245,13 @@ class VaultDecryptor:
             return info["keypair_base58"]
         if fmt == "json":
             return keypair_to_json(info["seed"] + info["public"])
+        raise VaultError("unsupported export format: %r" % (fmt,))
+
+    def report(self, keypair):
+        info = self.describe(keypair)
+        return {
+            "public_key": info["public_base58"],
+            "seed_base58": info["seed_base58"],
+            "keypair_base58": info["keypair_base58"],
+            "keypair_json": keypair_to_json(info["seed"] + info["public"]),
+        }
